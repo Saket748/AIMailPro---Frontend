@@ -111,7 +111,7 @@ const PdfExtractor = () => {
     const delay = new Promise((resolve) => setTimeout(resolve, 2000));
 
     // Real upload with progress tracking
-    const upload = axios.post("http://localhost:8080/resume/upload", formData, {
+    const upload = axios.post("https://ai-pro-mail-latest.onrender.com/resume/upload", formData, {
       headers: { "Content-Type": "multipart/form-data" },
       onUploadProgress: (progressEvent) => {
         const percent = Math.round(

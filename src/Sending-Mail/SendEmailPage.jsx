@@ -29,7 +29,7 @@ function SendEmailPage() {
     setCurrentEmail({ email: "", status: "sending" });
 
     try {
-      const response = await axios.get("http://localhost:8080/resume/send-bulk");
+      const response = await axios.get("https://ai-pro-mail-latest.onrender.com/resume/send-bulk");
 
       const sentEmails = Array.isArray(response.data.sent) ? response.data.sent : [];
       const failedEmails = Array.isArray(response.data.failed) ? response.data.failed : [];

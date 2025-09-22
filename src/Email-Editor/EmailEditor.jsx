@@ -17,7 +17,7 @@ const [atsScore, setAtsScore] = useState("87"); // string, since backend returns
     const fetchEmail = async () => {
       try {
         const response = await axios.post(
-          "http://localhost:8080/resume/generate-mail"
+          "https://ai-pro-mail-latest.onrender.com/resume/generate-mail"
         );
         setEmailDraft(response.data);
       } catch (error) {
@@ -37,7 +37,7 @@ const [atsScore, setAtsScore] = useState("87"); // string, since backend returns
     setTimeout(() => setShowConfetti(false), 3000);
 
     try {
-      await axios.post("http://localhost:8080/resume/update-mail", emailDraft, {
+      await axios.post("https://ai-pro-mail-latest.onrender.com/resume/update-mail", emailDraft, {
         headers: { "Content-Type": "text/plain" },
       });
       navigate("/confirm", { state: { finalEmail: emailDraft } });
@@ -49,7 +49,7 @@ const [atsScore, setAtsScore] = useState("87"); // string, since backend returns
 
   const handleATSCheck = async () => {
   try {
-    const response = await axios.post("http://localhost:8080/resume/generate-ATS");
+    const response = await axios.post("https://ai-pro-mail-latest.onrender.com/resume/generate-ATS");
     setAtsScore(response.data); // backend sends string like "87"
     setShowATS(true);
   } catch (error) {
